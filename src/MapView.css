@@ -1,0 +1,116 @@
+.mapview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-base);
+  z-index: 0;
+}
+
+/* Leaflet panes sit below our glass chrome */
+.mapview .leaflet-pane,
+.mapview .leaflet-top,
+.mapview .leaflet-bottom {
+  z-index: 1;
+}
+
+/* ---------- Spot pin (liquid glass teardrop) ---------- */
+.spot-pin-wrap {
+  background: none;
+  border: none;
+}
+
+.spot-pin {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.3);
+}
+
+.spot-pin span {
+  transform: rotate(45deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+/* ---------- Cluster bubble ---------- */
+.cluster-wrap {
+  background: none;
+  border: none;
+}
+
+.cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+  animation: clusterPop 0.25s ease;
+}
+
+.cluster span {
+  font-size: 14px;
+}
+
+.cluster--s {
+  background: radial-gradient(circle at 30% 30%, #818cf8, #6366f1);
+}
+
+.cluster--m {
+  background: radial-gradient(circle at 30% 30%, #6366f1, #4f46e5);
+}
+
+.cluster--l {
+  background: radial-gradient(circle at 30% 30%, #4f46e5, #3730a3);
+}
+
+.cluster--l span {
+  font-size: 17px;
+}
+
+@keyframes clusterPop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Popup ---------- */
+.mapview .leaflet-popup-content-wrapper {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+  color: var(--text-strong);
+}
+
+.mapview .leaflet-popup-content {
+  margin: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.mapview .leaflet-popup-tip {
+  background: var(--glass-bg-strong);
+}
+
+.spot-popup strong {
+  color: var(--text-strong);
+}
